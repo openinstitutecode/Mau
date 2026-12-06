@@ -21,3 +21,4 @@ backend/storage/
 
 # downloaded photo candidates (scratch)
 frontend/public/images/_candidates/
+.vercel
