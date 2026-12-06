@@ -5,6 +5,7 @@
 // GET /submissions/:id/inline-comments, POST /inline-comments/:id/resolve, GET /submissions/:id/audio-feedback, GET /submissions/:id/video-feedback,
 // POST|GET /groups/:id/authorizations, POST /groups/:id/authorizations/respond, GET /authorizations/pending.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { apiFetch, uploadAssignmentFile } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -347,7 +348,7 @@ export function WithdrawPanel({ pick }: { pick: MyPick }) {
           danger
           disabled={!!problem}
           onSubmit={async () => {
-            if (!window.confirm("Take this hand-in back? It will no longer count until you hand in again.")) return;
+            if (!await confirmAction("Take this hand-in back? It will no longer count until you hand in again.")) return;
             const ok = await act.run(A.postSubmissionsWithdraw(a.submissionId), "POST", { reason: reason.trim() }, "Taken back. It is a draft again.");
             if (ok) setReason("");
           }}

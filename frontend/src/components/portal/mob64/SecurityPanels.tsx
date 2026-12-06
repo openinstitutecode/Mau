@@ -3,6 +3,7 @@
 // POST /devices/:id/sign-out, GET /devices/:id/key-material, POST /devices/:id/local-audit, POST /devices/:id/wipe, GET /devices/:id/wipe-check,
 // POST /devices/:id/wipe-confirm, GET /compatibility/requirements, POST /compatibility/probe.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, asArr, bool, num, rec, str, type Rec } from "../ui57";
@@ -196,7 +197,7 @@ export function LocalDataPanel() {
                   <TwoStep label="Ask for a wipe of this device" sure="Yes, wipe it" danger onYes={() => void act.run(M44.postDevicesWipe(id), "POST", {}, "A wipe was asked for.")} />
                 )}
                 {wipeAsked && (
-                  <Go danger busy={act.busy} onClick={() => { if (window.confirm("Remove everything MEASUR saved on this browser?")) void wipeHere(); }}>Confirm the wipe now</Go>
+                  <Go danger busy={act.busy} onClick={async () => { if (await confirmAction("Remove everything MEASUR saved on this browser?")) void wipeHere(); }}>Confirm the wipe now</Go>
                 )}
               </div>
               {act.err && <State tone="danger">{act.err}</State>}

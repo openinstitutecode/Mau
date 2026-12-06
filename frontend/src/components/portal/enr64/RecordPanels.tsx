@@ -2,6 +2,7 @@
 // Real routes (under /enrolment-ops): GET /history/:enrollmentId, POST /status/:enrollmentId, GET|PUT|DELETE /window/:enrollmentId,
 // PUT /allocation/:enrollmentId, POST /transfer/:enrollmentId, GET /allocation/summary, GET /allocation/members.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso, isoToDateTimeLocal } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -134,7 +135,7 @@ function TransferSection({ e }: { e: EnrolRow }) {
   const courses = asArr<Rec>(unit?.courses).map((c) => ({ id: str(c.id), label: str(c.title) }));
   const problem = !to ? "Choose the new course." : reason.trim().length < 5 ? "Give a reason (at least 5 letters)." : reason.length > 500 ? "Keep the reason under 500 letters." : "";
   return (
-    <FormCard title={`Move to another course of ${e.unitCode}`} submit="Move the learner" busy={act.busy} msg={act.msg} err={act.err} disabled={!!problem} onSubmit={async () => { if (!window.confirm("Move this learner to the other course? Their progress stays with the enrolment.")) return; const ok = await act.run(E.postTransfer(e.id), "POST", { toCourseId: to, reason: reason.trim() }, "Moved."); if (ok) { setTo(""); setReason(""); } }}>
+    <FormCard title={`Move to another course of ${e.unitCode}`} submit="Move the learner" busy={act.busy} msg={act.msg} err={act.err} disabled={!!problem} onSubmit={async () => { if (!await confirmAction("Move this learner to the other course? Their progress stays with the enrolment.")) return; const ok = await act.run(E.postTransfer(e.id), "POST", { toCourseId: to, reason: reason.trim() }, "Moved."); if (ok) { setTo(""); setReason(""); } }}>
       {problem && <p className="text-xs text-ink/60">Moving is off because: {problem}</p>}
       <Choose1 label="New course" value={to} onChange={setTo} options={courses} none={opts.busy ? "Loading…" : courses.length ? "Choose a course…" : "No other course runs this unit"} wide />
       <Field label="Reason" value={reason} onChange={setReason} area rows={2} max={500} />

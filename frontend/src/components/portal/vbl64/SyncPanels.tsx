@@ -3,6 +3,7 @@
 // POST /outbox/requeue-dead-letter, POST /students/:id/resync, POST /units/:id/resync, GET /units/:unitId/reconciliation,
 // GET|POST /credentials, POST /credentials/rotate, POST /credentials/:id/revoke.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, Segmented, asArr, num, rec, str, type Rec } from "../ui57";
@@ -223,7 +224,7 @@ export function KeysPanel() {
         <NumBox label="Keep the old key working for" value={grace} onChange={setGrace} min={1} max={168} suffix="hours" hint="Used only when replacing. 1 to 168 hours." />
         <div className="flex flex-wrap gap-2">
           <Go busy={make.busy} onClick={async () => { const r = await make.run(V.postCredentials, "POST", { direction, ...(notes.trim() ? { notes: notes.trim() } : {}) }); if (r) setN((x) => x + 1); }}>Issue a new key</Go>
-          <Go quiet busy={make.busy} disabled={g === null || g < 1 || g > 168} onClick={async () => { if (!window.confirm("Replace the current key? The old one stops working after the grace period.")) return; const r = await make.run(V.postCredentialsRotate, "POST", { direction, graceHours: g, ...(notes.trim() ? { notes: notes.trim() } : {}) }); if (r) setN((x) => x + 1); }}>Replace the current key</Go>
+          <Go quiet busy={make.busy} disabled={g === null || g < 1 || g > 168} onClick={async () => { if (!await confirmAction("Replace the current key? The old one stops working after the grace period.")) return; const r = await make.run(V.postCredentialsRotate, "POST", { direction, graceHours: g, ...(notes.trim() ? { notes: notes.trim() } : {}) }); if (r) setN((x) => x + 1); }}>Replace the current key</Go>
         </div>
         {make.err && <State tone="danger">{make.err}</State>}
         {secret && <Secret value={secret} labelText="New key (shown once)" />}

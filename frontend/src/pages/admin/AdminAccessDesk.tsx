@@ -655,7 +655,7 @@ function DuplicatesTab({ dir }: { dir: Dir }) {
             await check.call(`${B}/duplicates/check`, "POST", { email, phone: phone || null, name: name || null });
           }}
         >
-          <Field label="E-mail" type="email" value={email} onChange={setEmail} required />
+          <Field label="Email" type="email" value={email} onChange={setEmail} required />
           <Field label="Phone" value={phone} onChange={setPhone} />
           <Field label="Full name" value={name} onChange={setName} />
           <div className="sm:col-span-3">

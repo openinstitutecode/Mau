@@ -2,6 +2,7 @@
 // Real routes (under /attendance-ops): GET|PUT /policy, GET /history, GET /view-log, GET|POST /excuses, GET|POST /excuses/mine, POST /excuses/:id/decide,
 // GET|POST /corrections, GET|POST /corrections/mine, POST /corrections/:id/decide, POST /imports/preview, POST /imports/:id/commit.
 import { useEffect, useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, stamp } from "../ui56";
 import { Banner, Empty, Segmented, asArr, num, rec, str, type Rec } from "../ui57";
@@ -270,7 +271,7 @@ export function RegisterImportPanel() {
           <Tally items={[{ k: "Ready", v: ok.length, tone: "ok" }, { k: "Problems", v: errors.length, tone: errors.length ? "danger" : "ok" }]} />
           {errors.length > 0 && <AutoTable caption="Rows with problems" rows={errors.map((e) => ({ Line: num(e.line), Student: str(e.studentNumber), Problem: str(e.message) }))} max={4} />}
           {errors.length > 0 && <Check label="Save the good rows and skip the problem rows" checked={partial} onChange={setPartial} />}
-          <Go busy={commit.busy} disabled={!id || ok.length === 0 || (errors.length > 0 && !partial)} onClick={async () => { if (window.confirm(`Save ${ok.length} attendance record(s)?`)) await commit.run(T.postImportsCommit(id), "POST", { allowPartial: partial }); }}>Save the register</Go>
+          <Go busy={commit.busy} disabled={!id || ok.length === 0 || (errors.length > 0 && !partial)} onClick={async () => { if (await confirmAction(`Save ${ok.length} attendance record(s)?`)) await commit.run(T.postImportsCommit(id), "POST", { allowPartial: partial }); }}>Save the register</Go>
           {commit.err && <State tone="danger">{commit.err}</State>}
           {commit.data && <State tone="ok">Saved.</State>}
         </Panel>

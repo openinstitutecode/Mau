@@ -116,7 +116,7 @@ function OverviewTab() {
       </Loaded>
       <Card title="Are the channels connected?">
         <ul className="divide-y divide-line">
-          {cfg("E-mail", rec(email.data), `from ${str(rec(email.data).from)}`)}
+          {cfg("Email", rec(email.data), `from ${str(rec(email.data).from)}`)}
           {cfg("Text messages", rec(sms.data), bool(rec(sms.data).sandbox) ? "test mode" : "live")}
           {cfg("Push notices", rec(push.data), "ready")}
         </ul>
@@ -235,7 +235,7 @@ function BounceTab() {
               }
             }}
           >
-            <Choose labelText="Channel" value={chan} onChange={setChan} options={[{ id: "email", label: "E-mail" }, { id: "sms", label: "Text" }]} />
+            <Choose labelText="Channel" value={chan} onChange={setChan} options={[{ id: "email", label: "Email" }, { id: "sms", label: "Text" }]} />
             <Field label="Address or number" value={addr} onChange={setAddr} required />
             <Field label="Reason" value={why} onChange={setWhy} max={300} required />
             <button className="btn-primary disabled:opacity-50" disabled={act.busy || !addr || !why}>
@@ -306,7 +306,7 @@ function TemplatesTab() {
           <div className="grid gap-3 sm:grid-cols-3">
             <Field label="Key" value={f.key} onChange={set("key")} required hint="For example fee_reminder." />
             <Choose labelText="Language" value={f.language} onChange={set("language")} options={LANGS} />
-            <Choose labelText="Channel" value={f.channel} onChange={set("channel")} options={[{ id: "email", label: "E-mail" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }, { id: "in_app", label: "In the portal" }]} />
+            <Choose labelText="Channel" value={f.channel} onChange={set("channel")} options={[{ id: "email", label: "Email" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }, { id: "in_app", label: "In the portal" }]} />
           </div>
           {f.channel === "email" && <Field label="Subject" value={f.subject} onChange={set("subject")} max={200} />}
           <Field label="Message" area rows={5} value={f.body} onChange={set("body")} required hint="Put placeholders in double curly brackets." />
@@ -466,7 +466,7 @@ function PersonTab({ dir }: { dir: Dir }) {
                 await act.run(`${B}/users/${encodeURIComponent(who)}/consent`, "POST", { channel: chan, category: cat || "*", granted: grant }, "Recorded.");
               }}
             >
-              <Choose labelText="Channel" value={chan} onChange={setChan} options={[{ id: "email", label: "E-mail" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }]} />
+              <Choose labelText="Channel" value={chan} onChange={setChan} options={[{ id: "email", label: "Email" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }]} />
               <Field label="Kind of message" value={cat} onChange={setCat} hint="* means everything." />
               <Check label="They agree to receive these" checked={grant} onChange={setGrant} />
               <button className="btn-primary disabled:opacity-50" disabled={act.busy}>
@@ -559,7 +559,7 @@ function OpsTab() {
       </ul>
       {sweep.err && <p role="alert" className="text-sm text-red-700">{sweep.err}</p>}
       {ran && <p role="status" className="text-sm text-green-800">{ran}</p>}
-      <ChipGroup labelText="Channels to keep an eye on" options={[{ id: "email", label: "E-mail" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }]} value={chans} onChange={setChans} hint="A reminder for yourself; this does not change anything." />
+      <ChipGroup labelText="Channels to keep an eye on" options={[{ id: "email", label: "Email" }, { id: "sms", label: "Text" }, { id: "push", label: "Push" }]} value={chans} onChange={setChans} hint="A reminder for yourself; this does not change anything." />
       {chans.length > 0 && <KeyValue items={chans.map((c) => ({ k: label(c), v: "Check the Overview tab for its success rate" }))} />}
     </div>
   );

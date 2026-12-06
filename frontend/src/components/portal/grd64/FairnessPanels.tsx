@@ -3,6 +3,7 @@
 // GET|POST /considerations, POST /considerations/mine, POST /considerations/:id/decide, GET|POST /integrity-links, POST /integrity-links/:id/clear,
 // GET /locks/:assessmentId/report, POST|DELETE /locks/:assessmentId, GET|POST /reopenings, POST /reopenings/sweep, POST /reopenings/:id/decide.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, TwoStep, stamp } from "../ui56";
 import { Banner, Empty, Segmented, num, rec, str, type Rec } from "../ui57";
@@ -252,7 +253,7 @@ export function LocksPanel() {
                 <Stat label="Not marked" value={num(r.ungraded ?? r.unmarked)} tone={num(r.ungraded ?? r.unmarked) ? "warn" : "ok"} />
               </Stats>
               {!locked ? (
-                <FormCard title="Lock the grades" submit="Lock them" busy={act.busy} msg={act.msg} err={act.err} disabled={reason.trim().length < 5} onSubmit={async () => { if (window.confirm("Lock the grades for this assessment?")) { const ok = await act.run(G.postLocks(aid), "POST", { reason: reason.trim() }, "Grades locked."); if (ok) setReason(""); } }}>
+                <FormCard title="Lock the grades" submit="Lock them" busy={act.busy} msg={act.msg} err={act.err} disabled={reason.trim().length < 5} onSubmit={async () => { if (await confirmAction("Lock the grades for this assessment?")) { const ok = await act.run(G.postLocks(aid), "POST", { reason: reason.trim() }, "Grades locked."); if (ok) setReason(""); } }}>
                   {num(r.ungraded ?? r.unmarked) > 0 && <State tone="warn">{num(r.ungraded ?? r.unmarked)} hand-in(s) are not marked yet.</State>}
                   <Field label="Reason" value={reason} onChange={setReason} max={300} />
                 </FormCard>

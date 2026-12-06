@@ -2,6 +2,7 @@
 // Real routes (under /enrolment-ops): GET /sync/failures, POST /sync/failures/:id/retry, POST /sync/failures/:id/resolve, POST /sync/alerts/run,
 // POST /sync/repair-withdrawals, GET /reconciliation.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Banner, Empty, asArr, num, rec, str, type Rec } from "../ui57";
 import { Go, Panel, Tally } from "../ui59";
@@ -41,7 +42,7 @@ export function SyncFailuresPanel() {
                   {str(f.errorMessage) && <p className="mt-1 text-xs text-red-700">{str(f.errorMessage).slice(0, 220)}</p>}
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Go busy={act.busy} onClick={() => void act.run(E.postSyncFailuresRetry(str(f.id)), "POST", undefined, "Tried again.")}>Try again</Go>
-                    <Go quiet busy={act.busy} onClick={() => { if (window.confirm("Close this failure without sending it? Only do this if it no longer matters.")) void act.run(E.postSyncFailuresResolve(str(f.id)), "POST", undefined, "Closed."); }}>Close it</Go>
+                    <Go quiet busy={act.busy} onClick={async () => { if (await confirmAction("Close this failure without sending it? Only do this if it no longer matters.")) void act.run(E.postSyncFailuresResolve(str(f.id)), "POST", undefined, "Closed."); }}>Close it</Go>
                   </div>
                 </li>
               ))}

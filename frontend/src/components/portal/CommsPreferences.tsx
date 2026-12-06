@@ -38,7 +38,7 @@ const TABS = [
   { id: "exams", label: "Exam reminders" },
 ];
 const CHANNELS = [
-  { id: "email", label: "E-mail" },
+  { id: "email", label: "Email" },
   { id: "sms", label: "Text" },
   { id: "push", label: "Push" },
 ];
@@ -303,7 +303,7 @@ function ReachTab() {
       <Loaded q={q}>
         {() => (
           <Cols>
-            {box("E-mail", rec(d.email), "Check the address on your profile, then ask the ICT office to lift the pause.")}
+            {box("Email", rec(d.email), "Check the address on your profile, then ask the ICT office to lift the pause.")}
             {box("Mobile phone", rec(d.sms), "Check the number on your profile, then ask the ICT office to lift the pause.")}
           </Cols>
         )}

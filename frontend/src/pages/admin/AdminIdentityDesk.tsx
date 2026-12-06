@@ -82,7 +82,7 @@ function InviteTab() {
             }
           }}
         >
-          <Field label="E-mail address" type="email" value={email} onChange={setEmail} required />
+          <Field label="Email address" type="email" value={email} onChange={setEmail} required />
           <Choose labelText="They join as" value={role} onChange={setRole} options={INVITE_ROLES} />
           {role === "STUDENT" && <Field label="Course id (optional)" value={course} onChange={setCourse} hint="They are enrolled in it when they accept." />}
           <Field label="Message (optional)" area rows={2} value={note} onChange={setNote} max={300} />
@@ -160,10 +160,10 @@ function SsoTab({ dir }: { dir: Dir }) {
             <Field label="Issuer address" type="url" value={f.issuer} onChange={set("issuer")} required hint="Must start with https://." />
             <Field label="Client id" value={f.clientId} onChange={set("clientId")} required />
             <Field label="Server setting that holds the secret" value={f.env} onChange={set("env")} required hint="The name only, never the secret itself." />
-            <Field label="Sign-in address" type="url" value={f.authUrl} onChange={set("authUrl")} required />
+            <Field label="Sign in address" type="url" value={f.authUrl} onChange={set("authUrl")} required />
             <Field label="Token address" type="url" value={f.tokenUrl} onChange={set("tokenUrl")} required />
           </div>
-          <TagInput label="E-mail domains allowed" tags={domains} onChange={setDomains} hint="For example school.ac.ke. Leave empty to allow any." />
+          <TagInput label="Email domains allowed" tags={domains} onChange={setDomains} hint="For example school.ac.ke. Leave empty to allow any." />
           <Choose labelText="New accounts get the role" value={f.role} onChange={set("role")} options={INVITE_ROLES} />
           <Toggle label="Create an account the first time someone signs in" hint="Off means only people already in the college can use it." on={auto} onChange={setAuto} />
           <button className="btn-primary disabled:opacity-50" disabled={act.busy || !ok}>

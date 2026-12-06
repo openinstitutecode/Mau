@@ -2,6 +2,7 @@
 // Real routes (under /exam-ops): GET|POST /result-holds, POST /result-holds/:id/release, GET|POST /exports, POST /exports/:id/decide, POST /exports/:id/use,
 // GET|POST /bank-grants, DELETE /bank-grants/:id, GET /access-log, GET /audit-trail/:assessmentId, GET /retention, POST /retention/run, GET /security-review.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -120,7 +121,7 @@ export function PrintExportPanel({ office }: { office: boolean }) {
                       ) : (
                         <Go quiet onClick={() => { setOpen(str(r.id)); setNote(""); }}>Decide</Go>
                       ))}
-                      {str(r.status) === "approved" && !str(r.usedAt) && <Go busy={act.busy} onClick={() => { if (window.confirm("Use this approval now? It can only be used once.")) void act.run(X.postExportsUse(str(r.id)), "POST", undefined, "Approval used. Go ahead and print or export."); }}>Use my approval</Go>}
+                      {str(r.status) === "approved" && !str(r.usedAt) && <Go busy={act.busy} onClick={async () => { if (await confirmAction("Use this approval now? It can only be used once.")) void act.run(X.postExportsUse(str(r.id)), "POST", undefined, "Approval used. Go ahead and print or export."); }}>Use my approval</Go>}
                     </li>
                   ))}
                 </ul>
@@ -234,7 +235,7 @@ export function RetentionSecurityPanel({ canRun }: { canRun: boolean }) {
               <Go quiet busy={run.busy} onClick={async () => { await run.run(X.postRetentionRun, "POST", { dryRun: true }); hist.reload(); }}>Preview what would be removed</Go>
             </div>
             <Check label="I have looked at the preview and want the records removed" checked={sure} onChange={setSure} />
-            <Go danger busy={run.busy} disabled={!sure} onClick={async () => { if (window.confirm("Remove old exam records for good?")) { await run.run(X.postRetentionRun, "POST", { dryRun: false }); hist.reload(); setSure(false); } }}>Remove them now</Go>
+            <Go danger busy={run.busy} disabled={!sure} onClick={async () => { if (await confirmAction("Remove old exam records for good?")) { await run.run(X.postRetentionRun, "POST", { dryRun: false }); hist.reload(); setSure(false); } }}>Remove them now</Go>
             {run.err && <State tone="danger">{run.err}</State>}
             {run.data && <ResultView data={run.data} caption="Result" />}
           </div>

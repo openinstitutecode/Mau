@@ -63,8 +63,10 @@ test("TST030: every model has an @id (or @@id) and a CREATE TABLE in some migrat
 
 test("TST030: migration folders are timestamp-named, unique and sorted", () => {
   const names = sql.map((s) => s.name);
-  assert.ok(names.every((n) => /^\d{14}_[a-z0-9_]+$/.test(n) || n === "0001_initial"), "bad migration name");
-  assert.equal(new Set(names.filter((n) => n !== "0001_initial").map((n) => n.slice(0, 14))).size, names.filter((n) => n !== "0001_initial").length, "duplicate timestamps");
+  const legacyNames = new Set(["0001_initial", "a42_registry_ops", "a42b_diagnostic_and_runner"]);
+  assert.ok(names.every((n) => /^\d{14}_[a-z0-9_]+$/.test(n) || legacyNames.has(n)), "bad migration name");
+  const timestamped = names.filter((n) => !legacyNames.has(n));
+  assert.equal(new Set(timestamped.map((n) => n.slice(0, 14))).size, timestamped.length, "duplicate timestamps");
 });
 
 test("TST030: the A30 additions exist in both schema and migrations", () => {

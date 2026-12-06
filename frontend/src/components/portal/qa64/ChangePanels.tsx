@@ -3,6 +3,7 @@
 // POST|GET /units/:id/change-requests (+ /units/change-requests, /decide, /cancel, /apply), POST|GET /assessments/:id/change-requests (+ /assessments/change-requests, /decide, /cancel, /apply),
 // POST|GET /courses/:id/revision-requests (+ /courses/revision-requests, /decide, /cancel, /apply).
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -141,7 +142,7 @@ export function ChangeRequestsPanel({ subject, canDecide }: { subject: Subject; 
                       {str(r.decisionNote) && <p className="mt-1 text-xs">Last note: {str(r.decisionNote)}</p>}
                       <div className="mt-2 flex flex-wrap gap-2">
                         {st === "pending" && canDecide && <Go quiet onClick={() => { setOpen(open === id ? "" : id); setNote(""); setOutcome("approved"); }}>Decide</Go>}
-                        {st === "approved" && <Go busy={act.busy} onClick={() => { if (window.confirm("Apply this change now? It will change the live record.")) void act.run(p.apply(id), "POST", undefined, "The change was applied."); }}>Apply the change</Go>}
+                        {st === "approved" && <Go busy={act.busy} onClick={async () => { if (await confirmAction("Apply this change now? It will change the live record.")) void act.run(p.apply(id), "POST", undefined, "The change was applied."); }}>Apply the change</Go>}
                         {(st === "pending" || st === "approved") && <TwoStep label="Cancel the request" sure="Yes, cancel" danger onYes={() => void act.run(p.cancel(id), "POST", undefined, "Request cancelled.")} />}
                       </div>
                       {open === id && (

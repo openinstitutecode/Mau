@@ -2,6 +2,7 @@
 // Real routes (under /registry-cnt43): GET /locales, PUT|GET /lessons/:id/translations/:locale, GET /lessons/:id/translations, GET /courses/:id/translations-outdated,
 // POST /localise/preview, GET /lessons/:id/localised/:locale, GET /lessons/:id/localisation-placeholders.
 import { useEffect, useState } from "react";
+import { SafeHtml } from "./SafeHtml";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field } from "../ui56";
 import { Banner, Segmented, asArr, rec, str, type Rec } from "../ui57";
@@ -185,10 +186,9 @@ function Localise({ p }: { p: LessonPick }) {
           <Loaded q={view}>
             {(v) =>
               str(rec(v).body ?? rec(v).html) ? (
-                <div
-                  className="max-h-96 overflow-auto border border-line bg-white p-3 text-sm"
-                  dangerouslySetInnerHTML={{ __html: str(rec(v).html ?? rec(v).body) }}
-                />
+                <div className="max-h-96 overflow-auto border border-line bg-white p-3 text-sm">
+                  <SafeHtml html={str(rec(v).html ?? rec(v).body)} />
+                </div>
               ) : (
                 <ResultView data={v} />
               )
