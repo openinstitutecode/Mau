@@ -4,6 +4,7 @@
 // GET /lessons/:id/versions, GET /lessons/:id/compare, POST /lessons/:id/summary/draft, PUT|GET /lessons/:id/summary, PUT|GET /courses/:id/glossary, DELETE /glossary/:id,
 // GET /lessons/:id/glossary-rendered, PUT|GET /lessons/:id/follow, POST /lessons/:id/announce-change.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SafeHtml } from "./SafeHtml";
 import { Loaded, useAction, useGet, when } from "../ui51";
 import { Check, Field, TwoStep } from "../ui56";
 import {
@@ -243,10 +244,9 @@ function RichText({ p }: { p: LessonPick }) {
           </Banner>
         )}
         {html ? (
-          <div
-            className="prose max-w-none border border-line bg-white p-3 text-sm"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          <div className="prose max-w-none border border-line bg-white p-3 text-sm">
+            <SafeHtml html={html} />
+          </div>
         ) : (
           <p className="text-sm text-ink/60">Press Preview to see the result.</p>
         )}
@@ -330,10 +330,9 @@ function TableBuilder() {
           </p>
         )}
         {html && (
-          <div
-            className="overflow-x-auto border border-line bg-white p-2 text-sm"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          <div className="overflow-x-auto border border-line bg-white p-2 text-sm">
+            <SafeHtml html={html} />
+          </div>
         )}
         {r.data !== null && !html && <ResultView data={r.data} />}
       </FormCard>
@@ -389,10 +388,9 @@ function MathChecks({ p }: { p: LessonPick }) {
           </Banner>
         )}
         {str(d.html ?? d.rendered) && (
-          <div
-            className="border border-line bg-white p-2"
-            dangerouslySetInnerHTML={{ __html: str(d.html ?? d.rendered) }}
-          />
+          <div className="border border-line bg-white p-2">
+            <SafeHtml html={str(d.html ?? d.rendered)} />
+          </div>
         )}
       </FormCard>
       <Section

@@ -13,8 +13,8 @@ const KINDS = [
   { id: "sis", label: "Student information system" },
   { id: "payment", label: "Payments" },
   { id: "video", label: "Video classes" },
-  { id: "identity", label: "Sign-in or identity" },
-  { id: "email", label: "E-mail" },
+  { id: "identity", label: "Sign in or identity" },
+  { id: "email", label: "Email" },
   { id: "sms", label: "Text messages" },
   { id: "storage", label: "File storage" },
   { id: "analytics", label: "Analytics" },
@@ -81,7 +81,7 @@ export default function IntegrationsPanel() {
                 status={(r) => pick(r, "status")}
                 meta={(r) => [
                   { k: "Kind", v: kindWord(pick(r, "kind")) },
-                  { k: "Sign-in", v: AUTH.find((a) => a.id === pick(r, "authMode"))?.label ?? pick(r, "authMode") },
+                  { k: "Sign in", v: AUTH.find((a) => a.id === pick(r, "authMode"))?.label ?? pick(r, "authMode") },
                   { k: "Address", v: pick(r, "endpoint") || "None" },
                   { k: "Last check", v: pick(r, "health") ? (typeof rec(r.health) === "object" ? str(rec(r.health).state ?? rec(r.health).status ?? rec(r.health).label) : str(r.health)) || "Not checked" : "Not checked" },
                 ]}

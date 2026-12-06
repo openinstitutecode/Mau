@@ -12,6 +12,7 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    allowedHosts: ["sb-1a1t5tn80inj.vercel.run"],
     proxy: {
       "/api": "http://localhost:4000",
     },

@@ -2,6 +2,7 @@
 // Real routes (under /grade-ops): GET|POST /overrides, POST /overrides/:id/decide, GET /imports, POST /imports/preview, POST /imports/:id/commit,
 // GET /reconcile/assessment/:id, GET /reconcile/course/:id, GET /borderline/:assessmentId, POST /borderline/:submissionId/review.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Check, Field, StatusPill, stamp } from "../ui56";
 import { Banner, Empty, Segmented, asArr, num, rec, str, type Rec } from "../ui57";
@@ -129,7 +130,7 @@ export function ImportPanel() {
           {errors.length > 0 && <AutoTable caption="Rows with problems" rows={errors.map((e) => ({ Line: num(e.line), Student: str(e.studentNumber), Problem: str(e.message) }))} max={4} />}
           {ok.length > 0 && <AutoTable caption="Rows that will be saved" rows={ok.slice(0, 25).map((r) => ({ Line: num(r.line), Student: str(r.studentNumber), Score: r.score === null ? "" : num(r.score), Feedback: str(r.feedback).slice(0, 60) }))} max={4} />}
           {errors.length > 0 && <Check label="Save the good rows anyway and skip the ones with problems" checked={partial} onChange={setPartial} />}
-          <Go busy={commit.busy} disabled={!importId || ok.length === 0 || (errors.length > 0 && !partial)} onClick={async () => { if (window.confirm(`Save ${ok.length} mark(s)?`)) { const r = await commit.run(G.postImportsCommit(importId), "POST", { allowPartial: partial }); if (r) setN((x) => x + 1); } }}>Save these marks</Go>
+          <Go busy={commit.busy} disabled={!importId || ok.length === 0 || (errors.length > 0 && !partial)} onClick={async () => { if (await confirmAction(`Save ${ok.length} mark(s)?`)) { const r = await commit.run(G.postImportsCommit(importId), "POST", { allowPartial: partial }); if (r) setN((x) => x + 1); } }}>Save these marks</Go>
           {errors.length > 0 && !partial && <p className="text-xs text-ink/60">Fix the file and check it again, or tick the box above to skip the problem rows.</p>}
           {commit.err && <State tone="danger">{commit.err}</State>}
           {commit.data && <State tone="ok">Saved {num(rec(commit.data).committed ?? rec(commit.data).saved)} mark(s).</State>}

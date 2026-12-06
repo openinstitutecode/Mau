@@ -57,7 +57,7 @@ function AuditCard({ info }: { info: AuditInfo }) {
             value={page}
             onChange={setPage}
             max={120}
-            hint="Part of a file name, for example Login."
+            hint="Part of a file name, for example Report."
           />
           <NumBox
             label="At most"

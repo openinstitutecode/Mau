@@ -62,7 +62,7 @@ function Permissions() {
                             <th className="py-1 font-normal">Role</th>
                             <th className="font-normal">View</th>
                             <th className="font-normal">Export</th>
-                            <th className="font-normal">E-mail</th>
+                            <th className="font-normal">Email</th>
                             <th />
                           </tr>
                         </thead>
@@ -192,7 +192,7 @@ function CalcNotes() {
 }
 
 /* ---------- access log and failures ---------- */
-const ACTION_WORDS: Record<string, string> = { view: "Viewed", export_pdf: "Exported as PDF", export_xlsx: "Exported as Excel", export_csv: "Exported as CSV", email: "E-mailed", denied: "Was refused" };
+const ACTION_WORDS: Record<string, string> = { view: "Viewed", export_pdf: "Exported as PDF", export_xlsx: "Exported as Excel", export_csv: "Exported as CSV", email: "Emailed", denied: "Was refused" };
 
 function Activity() {
   const [days, setDays] = useState("30");

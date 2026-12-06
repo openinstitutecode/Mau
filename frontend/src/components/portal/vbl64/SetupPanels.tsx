@@ -76,7 +76,7 @@ export function ConnectionPanel() {
                 { k: "Address in use", v: str(c.url, "None set"), tone: str(c.url) ? "ok" : "warn" },
                 { k: "Comes from", v: str(c.source) === "database" || str(c.source) === "setting" ? "This screen" : str(c.source, "—") },
                 { k: "Webhook secret", v: bool(secrets.webhookSecret) ? "Set on the server" : "Missing", tone: bool(secrets.webhookSecret) ? "ok" : "danger" },
-                { k: "Sign-in secret", v: bool(secrets.ssoSecret) ? "Set on the server" : "Missing", tone: bool(secrets.ssoSecret) ? "ok" : "danger" },
+                { k: "Sign in secret", v: bool(secrets.ssoSecret) ? "Set on the server" : "Missing", tone: bool(secrets.ssoSecret) ? "ok" : "danger" },
               ]}
             />
             <FormCard

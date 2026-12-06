@@ -3,6 +3,7 @@
 // POST /:id/remove, DELETE /:id/remove/:userId, POST /:id/recording/publish, POST /:id/recording/unpublish, GET /:id/recording/policy, GET /:id/changes,
 // POST /:id/lessons, DELETE /:id/lessons/:lessonId, GET /for-lesson/:lessonId.   Also reads GET /live-classes/mine.
 import { useState } from "react";
+import { confirmAction } from "../../../lib/confirmAction";
 import { dateTimeLocalToIso } from "../../../lib/api";
 import { Loaded, useAction, useGet } from "../ui51";
 import { Field, StatusPill, TwoStep, stamp } from "../ui56";
@@ -126,7 +127,7 @@ export function RemovalsPanel() {
     <div className="space-y-4">
       <Banner tone="warn">Removing someone ends their access to this live class only, and records who did it and why. Use it for disruption or abuse, and put the person back if you were mistaken.</Banner>
       <SessionPick value={sid} onChange={setSid} />
-      <FormCard title="Remove someone from the class" submit="Remove them" busy={act.busy} msg={act.msg} err={act.err} danger disabled={!!problem} onSubmit={async () => { if (!window.confirm("Remove this person from the live class?")) return; const ok = await act.run(L.postRemove(sid), "POST", { userId: user, reason: reason.trim() }, "They were removed."); if (ok) setReason(""); }}>
+      <FormCard title="Remove someone from the class" submit="Remove them" busy={act.busy} msg={act.msg} err={act.err} danger disabled={!!problem} onSubmit={async () => { if (!await confirmAction("Remove this person from the live class?")) return; const ok = await act.run(L.postRemove(sid), "POST", { userId: user, reason: reason.trim() }, "They were removed."); if (ok) setReason(""); }}>
         {problem && <p className="text-xs text-ink/60">Removing is off because: {problem}</p>}
         <PersonPicker labelText="Person" value={user} onChange={setUser} people={dir.people} ok={dir.ok} roles={["STUDENT"]} />
         <Field label="Reason" value={reason} onChange={setReason} area rows={2} max={300} />
